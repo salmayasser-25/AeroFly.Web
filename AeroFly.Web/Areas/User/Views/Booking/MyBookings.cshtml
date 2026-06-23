@@ -1,0 +1,152 @@
+﻿@model List<BookingListVM>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<div class="container py-4">
+    <h2 class="mb-4">
+        <i class="fas fa-ticket-alt me-2"></i> My Bookings
+    </h2>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead>
+                    <tr>
+                        <th>PNR</th>
+                        <th>Flight</th>
+                        <th>Route</th>
+                        <th>Departure</th>
+                        <th>Passengers</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Payment</th>
+                        <th style="width: 100px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td><strong>@booking.PNR</strong></td>
+                            <td>@booking.FlightNumber</td>
+                            <td>
+                                <span class="badge bg-primary">@booking.DepartureIata</span>
+                                <i class="fas fa-arrow-right mx-1"></i>
+                                <span class="badge bg-primary">@booking.ArrivalIata</span>
+                            </td>
+                            <td>@booking.DepartureTime.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@booking.PassengerCount</td>
+                            <td>$@booking.TotalPrice.ToString("N2")</td>
+                            <td>
+                                <span class="badge bg-@booking.StatusColor">@booking.Status</span>
+                            </td>
+                            <td>
+                                @if (booking.PaymentStatus == "Completed")
+                                {
+                                    <span class="badge bg-success">Paid</span>
+                                }
+                                else if (booking.PaymentStatus == "Pending")
+                                {
+                                    <span class="badge bg-warning">Pending</span>
+                                }
+                                else if (booking.PaymentStatus == "Refunded")
+                                {
+                                    <span class="badge bg-info">Refunded</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Not Paid</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    @if (booking.Status != "Cancelled" && booking.Status != "Completed")
+                                    {
+                                        <button type="button" class="btn btn-danger btn-sm" title="Cancel"
+                                                data-bs-toggle="modal" data-bs-target="#cancelModal"
+                                                data-bookingid="@booking.BookingId"
+                                                data-pnr="@booking.PNR"
+                                                data-departure="@booking.DepartureTime.ToString("dd/MM/yyyy HH:mm")">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-ticket-alt fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">No bookings found</h4>
+            <p class="text-muted">You haven't made any bookings yet.</p>
+            <a asp-area="User" asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                <i class="fas fa-search me-1"></i> Search Flights
+            </a>
+        </div>
+    }
+</div>
+
+<!-- Cancel Modal -->
+<div class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle me-2"></i> Cancel Booking
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>Are you sure you want to cancel this booking?</strong>
+                </div>
+                <div id="cancelDetails">
+                    <p><strong>PNR:</strong> <span id="modalPnr"></span></p>
+                    <p><strong>Departure:</strong> <span id="modalDeparture"></span></p>
+                    <p>
+                        <strong>Refund Policy:</strong>
+                        <span class="text-success">
+                            <i class="fas fa-info-circle me-1"></i>
+                            If cancelled 24+ hours before departure, full refund will be issued.
+                        </span>
+                    </p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <form id="cancelForm" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-times me-1"></i> Confirm Cancel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#cancelModal').on('show.bs.modal', function(event) {
+                var button = $(event.relatedTarget);
+                var bookingId = button.data('bookingid');
+                var pnr = button.data('pnr');
+                var departure = button.data('departure');
+
+                var modal = $(this);
+                modal.find('#modalPnr').text(pnr);
+                modal.find('#modalDeparture').text(departure);
+                modal.find('#cancelForm').attr('action', '/User/Booking/Cancel/' + bookingId);
+            });
+        });
+    </script>
+}
