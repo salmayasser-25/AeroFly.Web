@@ -18,9 +18,9 @@ public class BookingController : Controller
         _context = context;
     }
 
-    // ================================================================
+     
     // 1. INDEX - List all Bookings with filters
-    // ================================================================
+     
     public async Task<IActionResult> Index(
         string? searchTerm,
         string? status,
@@ -100,9 +100,9 @@ public class BookingController : Controller
         return View(bookings);
     }
 
-    // ================================================================
+     
     // 2. DETAILS - View booking details
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Details(int id)
     {
@@ -166,9 +166,9 @@ public class BookingController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 3. CANCEL - POST (Cancel booking)
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Cancel(int id)
@@ -235,9 +235,9 @@ public class BookingController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 4. CONFIRM - POST (Confirm booking)
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Confirm(int id)
@@ -271,9 +271,9 @@ public class BookingController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 5. DELETE - GET (Confirmation)
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Delete(int id)
     {
@@ -314,9 +314,9 @@ public class BookingController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 6. DELETE - POST (Confirm)
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -358,9 +358,9 @@ public class BookingController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 7. ADD REWARD POINTS - Helper method (Admin can also add points)
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AddRewardPoints(int userId, int points)

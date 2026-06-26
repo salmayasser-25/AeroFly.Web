@@ -17,9 +17,9 @@ public class PaymentController : Controller
         _context = context;
     }
 
-    // ================================================================
+     
     // 1. INDEX - List all Payments with filters
-    // ================================================================
+     
     public async Task<IActionResult> Index(
         string? searchTerm,
         string? status,
@@ -97,9 +97,9 @@ public class PaymentController : Controller
         return View(payments);
     }
 
-    // ================================================================
+     
     // 2. DETAILS - View payment details
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Details(int id)
     {
@@ -147,9 +147,9 @@ public class PaymentController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 3. REFUND - Refund payment
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Refund(int id)
@@ -189,9 +189,9 @@ public class PaymentController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 4. DELETE - GET (Confirmation)
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Delete(int id)
     {
@@ -227,9 +227,9 @@ public class PaymentController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 5. DELETE - POST (Confirm)
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -251,9 +251,9 @@ public class PaymentController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 6. MARK AS PAID - Update payment status to Completed
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> MarkAsPaid(int id)

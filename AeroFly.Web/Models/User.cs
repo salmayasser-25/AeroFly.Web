@@ -36,7 +36,7 @@ public class User
     [Required]
     public int CreatedYear { get; set; }
 
-    // ===== AUTH FIELDS =====
+    // AUTH FIELDS
 
     // Email Confirmation
     public bool EmailConfirmed { get; set; } = false;
@@ -52,7 +52,7 @@ public class User
     public string? ResetPasswordToken { get; set; }
     public DateTime? ResetPasswordTokenExpiry { get; set; }
 
-    // ===== ACCOUNT SECURITY FIELDS =====
+    //ACCOUNT SECURITY FIELDS
 
     /// <summary>
     /// Number of failed login attempts

@@ -65,7 +65,7 @@ public class StripeService : IStripeService
                 _config["Stripe:WebhookSecret"]
             );
 
-            // ✅ استخدمي الـ Type كـ string
+           
             switch (stripeEvent.Type)
             {
                 case "payment_intent.succeeded":

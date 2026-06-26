@@ -18,9 +18,9 @@ public class AirportController : Controller
         _context = context;
     }
 
-    // ================================================================
+     
     // 1. INDEX - List all Airports
-    // ================================================================
+     
     public async Task<IActionResult> Index()
     {
         ViewData["Title"] = "Airports Management";
@@ -43,9 +43,9 @@ public class AirportController : Controller
         return View(airports);
     }
 
-    // ================================================================
+     
     // 2. CREATE - GET
-    // ================================================================
+     
     [HttpGet]
     public IActionResult Create()
     {
@@ -53,9 +53,9 @@ public class AirportController : Controller
         return View();
     }
 
-    // ================================================================
+     
     // 3. CREATE - POST
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(AirportVM model)
@@ -94,9 +94,9 @@ public class AirportController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 4. EDIT - GET
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
@@ -125,9 +125,9 @@ public class AirportController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 5. EDIT - POST
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(AirportVM model)
@@ -171,9 +171,9 @@ public class AirportController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 6. DELETE - GET (Confirmation)
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Delete(int id)
     {
@@ -202,9 +202,9 @@ public class AirportController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 7. DELETE - POST (Confirm)
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)

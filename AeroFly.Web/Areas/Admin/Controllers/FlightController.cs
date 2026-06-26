@@ -18,9 +18,9 @@ public class FlightController : Controller
         _context = context;
     }
 
-    // ================================================================
+     
     // 1. INDEX - List all Flights with filters
-    // ================================================================
+     
     public async Task<IActionResult> Index(
         string? searchTerm,
         string? status,
@@ -104,9 +104,9 @@ public class FlightController : Controller
         return View(flights);
     }
 
-    // ================================================================
+     
     // 2. CREATE - GET
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Create()
     {
@@ -123,9 +123,9 @@ public class FlightController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 3. CREATE - POST
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(FlightCreateVM model)
@@ -174,9 +174,9 @@ public class FlightController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 4. EDIT - GET
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
@@ -210,9 +210,9 @@ public class FlightController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 5. EDIT - POST
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, FlightCreateVM model)
@@ -269,9 +269,9 @@ public class FlightController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 6. DELETE - GET (Confirmation)
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Delete(int id)
     {
@@ -308,9 +308,9 @@ public class FlightController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 7. DELETE - POST (Confirm)
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -357,9 +357,9 @@ public class FlightController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // Helper Methods
-    // ================================================================
+     
     private async Task<List<AirportVM>> GetAirportListAsync()
     {
         return await _context.Airports

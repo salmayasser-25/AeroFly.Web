@@ -19,9 +19,7 @@ public class RewardController : Controller
         _context = context;
     }
 
-    // ================================================================
     // MY REWARDS - Show points and transaction history
-    // ================================================================
     [HttpGet]
     public async Task<IActionResult> Index()
     {
@@ -62,9 +60,7 @@ public class RewardController : Controller
         return View(model);
     }
 
-    // ================================================================
     // USE POINTS - Apply points as discount
-    // ================================================================
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> UsePoints(int bookingId, int pointsToUse)

@@ -34,9 +34,9 @@ public class AccountController : Controller
     private string GenerateToken() => Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
     private string GenerateOtp() => RandomNumberGenerator.GetInt32(100000, 999999).ToString();
 
-    // ================================================================
+   
     // 1. REGISTER
-    // ================================================================
+   
     [HttpGet]
     public IActionResult Register() => View();
 
@@ -84,9 +84,9 @@ public class AccountController : Controller
         return RedirectToAction("Login");
     }
 
-    // ================================================================
+
     // 2. CONFIRM EMAIL
-    // ================================================================
+    
     [HttpGet]
     public async Task<IActionResult> ConfirmEmail(string token, string email)
     {
@@ -128,9 +128,9 @@ public class AccountController : Controller
         return RedirectToAction("ValidateOtp", new { email });
     }
 
-    // ================================================================
+    
     // 3. VALIDATE OTP
-    // ================================================================
+  
     [HttpGet]
     public IActionResult ValidateOtp(string email)
     {
@@ -160,9 +160,9 @@ public class AccountController : Controller
         return RedirectToAction("Login");
     }
 
-    // ================================================================
-    // 4. LOGIN (مع Lockout)
-    // ================================================================
+    
+    // 4. LOGIN (with Lockout)
+    
     [HttpGet]
     public IActionResult Login() => View();
 
@@ -255,9 +255,9 @@ public class AccountController : Controller
         return RedirectToAction("Index", "Home", new { area = "User" });
     }
 
-    // ================================================================
+   
     // 5. FORGOT PASSWORD
-    // ================================================================
+   
     [HttpGet]
     public IActionResult ForgotPassword() => View();
 
@@ -289,9 +289,9 @@ public class AccountController : Controller
         return RedirectToAction("Login");
     }
 
-    // ================================================================
+
     // 6. RESET PASSWORD
-    // ================================================================
+    
     [HttpGet]
     public IActionResult ResetPassword(string token, string email)
     {
@@ -322,9 +322,9 @@ public class AccountController : Controller
         return RedirectToAction("Login");
     }
 
-    // ================================================================
+    
     // 7. LOGOUT
-    // ================================================================
+    
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
@@ -333,9 +333,9 @@ public class AccountController : Controller
         return RedirectToAction("Login");
     }
 
-    // ================================================================
+   
     // HELPER: Resend OTP
-    // ================================================================
+   
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ResendOtp(string email)

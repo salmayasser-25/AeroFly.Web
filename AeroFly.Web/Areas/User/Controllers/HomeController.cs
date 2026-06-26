@@ -15,9 +15,7 @@ public class HomeController : Controller
         _context = context;
     }
 
-    // ================================================================
     // HOME PAGE - Show all available flights with search filters
-    // ================================================================
     [HttpGet]
     public async Task<IActionResult> Index(
         int? departureAirportId,
@@ -109,9 +107,7 @@ public class HomeController : Controller
         return View(model);
     }
 
-    // ================================================================
     // SEARCH - POST (Process and redirect to GET)
-    // ================================================================
     [HttpPost]
     public IActionResult Search(SearchFlightVM model)
     {
@@ -129,7 +125,7 @@ public class HomeController : Controller
 
         queryParams.Add($"passengers={model.PassengerCount}");
 
-        // ✅ Direct redirect with query parameters
+        //  Direct redirect with query parameters
         return RedirectToAction("Index", new
         {
             departureAirportId = model.DepartureAirportId,
@@ -139,9 +135,7 @@ public class HomeController : Controller
         });
     }
 
-    // ================================================================
     // FLIGHT DETAILS
-    // ================================================================
     [HttpGet]
     public async Task<IActionResult> Details(int id, int passengers = 1)
     {

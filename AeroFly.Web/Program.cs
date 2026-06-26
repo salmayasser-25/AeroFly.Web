@@ -8,7 +8,7 @@ using Rotativa.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ==================== ADD SERVICES ====================
+// ADD SERVICES
 builder.Services.AddControllersWithViews();
 
 // Database Context
@@ -18,9 +18,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // Dependency Injection
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped<IEmailService, EmailService>();
-builder.Services.AddScoped<IStripeService, StripeService>(); // ✅ Register Stripe Service
+builder.Services.AddScoped<IStripeService, StripeService>(); // Register Stripe Service
 
-// ==================== AUTHENTICATION ====================
+// AUTHENTICATION
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -36,10 +36,10 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.ReturnUrlParameter = "returnUrl";
     });
 
-// ==================== APP BUILD ====================
+// APP BUILD
 var app = builder.Build();
 
-// ==================== ERROR HANDLING ====================
+// ERROR HANDLING
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -50,7 +50,7 @@ else
     app.UseDeveloperExceptionPage();
 }
 
-// ==================== MIDDLEWARE ====================
+// MIDDLEWARE
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
@@ -59,7 +59,7 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// ==================== ROUTE CONFIGURATION ====================
+// ROUTE CONFIGURATION
 // Route for Areas (Admin, Identity, User)
 app.MapControllerRoute(
     name: "areas",
@@ -71,15 +71,15 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}",
     defaults: new { area = "User", controller = "Home", action = "Index" });
 
-// ==================== DATABASE INITIALIZER ====================
+// DATABASE INITIALIZER
 using (var scope = app.Services.CreateScope())
 {
     await DbInitializer.InitializeAsync(scope.ServiceProvider);
 }
 
-// ==================== ROTATIVA ====================
+// ROTATIVA
 RotativaConfiguration.Setup(app.Environment.WebRootPath, "Rotativa");
 app.UseRotativa();
 
-// ==================== RUN ====================
+// RUN
 app.Run();

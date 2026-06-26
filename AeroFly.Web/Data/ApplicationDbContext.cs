@@ -66,10 +66,6 @@ public class ApplicationDbContext : DbContext
             .WithOne(u => u.RewardAccount)
             .HasForeignKey<RewardAccount>(r => r.UserId);
 
-        // FIX: تعريف صريح للعلاقة بين PointsTransaction و RewardAccount
-        // عشان كانت ناقصة فكان EF Core بيعمل shadow FK اسمه RewardAccountAccountId
-        // بدل ما يستخدم العمود AccountId الموجود فعليًا، فكان الـ INSERT يفضل
-        // يضرب FK constraint لأن القيمة في العمود الـ shadow كانت صفر/مش متظبطة.
         modelBuilder.Entity<PointsTransaction>()
             .HasOne(t => t.RewardAccount)
             .WithMany(r => r.Transactions)

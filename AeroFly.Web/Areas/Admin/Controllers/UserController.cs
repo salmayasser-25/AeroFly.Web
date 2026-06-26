@@ -18,9 +18,9 @@ public class UserController : Controller
         _context = context;
     }
 
-    // ================================================================
+     
     // 1. INDEX - List all Users with filters
-    // ================================================================
+     
     public async Task<IActionResult> Index(
         string? searchTerm,
         string? status,
@@ -104,9 +104,9 @@ public class UserController : Controller
         return View(users);
     }
 
-    // ================================================================
+     
     // 2. DETAILS - View user details
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Details(int id)
     {
@@ -169,9 +169,9 @@ public class UserController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 3. BLOCK - Block user (GET)
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Block(int id, int? minutes = 15)
     {
@@ -197,9 +197,9 @@ public class UserController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 4. UNBLOCK - Unblock user (GET)
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Unblock(int id)
     {
@@ -219,9 +219,9 @@ public class UserController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+     
     // 5. DELETE - GET (Confirmation)
-    // ================================================================
+     
     [HttpGet]
     public async Task<IActionResult> Delete(int id)
     {
@@ -265,9 +265,9 @@ public class UserController : Controller
         return View(model);
     }
 
-    // ================================================================
+     
     // 6. DELETE - POST (Confirm)
-    // ================================================================
+     
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
@@ -332,9 +332,9 @@ public class UserController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+    
     // 7. MAKE ADMIN - Promote user to admin (GET)
-    // ================================================================
+   
     [HttpGet]
     public async Task<IActionResult> MakeAdmin(int id)
     {
@@ -366,9 +366,9 @@ public class UserController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // ================================================================
+   
     // 8. REMOVE ADMIN - Demote admin to user (GET)
-    // ================================================================
+
     [HttpGet]
     public async Task<IActionResult> RemoveAdmin(int id)
     {
