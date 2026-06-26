@@ -156,7 +156,7 @@ public static class DbInitializer
 
             var flights = new List<Flight>
             {
-                // ======== رحلات مباشرة ========
+                
                 // Cairo → Dubai
                 new Flight { FlightNum = "AF101", DepartureAirportId = cai.AirportId, ArrivalAirportId = dxb.AirportId, DepartureTime = DateTime.Now.AddDays(1).AddHours(8), ArrivalTime = DateTime.Now.AddDays(1).AddHours(12), BasePrice = 350, AvailableSeats = 150, Status = "Scheduled" },
                 // Dubai → London
@@ -172,13 +172,13 @@ public static class DbInitializer
                 // Singapore → Tokyo
                 new Flight { FlightNum = "AF909", DepartureAirportId = sin.AirportId, ArrivalAirportId = hnd.AirportId, DepartureTime = DateTime.Now.AddDays(3).AddHours(12), ArrivalTime = DateTime.Now.AddDays(3).AddHours(18), BasePrice = 650, AvailableSeats = 95, Status = "Scheduled" },
 
-                // ======== رحلات جديدة ========
+                
                 // Cairo → London (Delayed)
                 new Flight { FlightNum = "AF707", DepartureAirportId = cai.AirportId, ArrivalAirportId = lhr.AirportId, DepartureTime = DateTime.Now.AddDays(1).AddHours(14), ArrivalTime = DateTime.Now.AddDays(1).AddHours(18), BasePrice = 400, AvailableSeats = 110, Status = "Delayed" },
                 // Dubai → Rome (Completed)
                 new Flight { FlightNum = "AF808", DepartureAirportId = dxb.AirportId, ArrivalAirportId = fco.AirportId, DepartureTime = DateTime.Now.AddDays(-1).AddHours(6), ArrivalTime = DateTime.Now.AddDays(-1).AddHours(10), BasePrice = 380, AvailableSeats = 45, Status = "Completed" },
 
-                // ======== رحلات جديدة للمزيد من الخيارات ========
+               
                 // Cairo → Istanbul
                 new Flight { FlightNum = "AF110", DepartureAirportId = cai.AirportId, ArrivalAirportId = ist.AirportId, DepartureTime = DateTime.Now.AddDays(1).AddHours(6), ArrivalTime = DateTime.Now.AddDays(1).AddHours(8), BasePrice = 200, AvailableSeats = 160, Status = "Scheduled" },
                 // Istanbul → Frankfurt

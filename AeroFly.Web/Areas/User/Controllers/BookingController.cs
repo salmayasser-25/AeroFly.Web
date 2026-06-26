@@ -1084,10 +1084,10 @@ public class BookingController : Controller
 
             await _context.SaveChangesAsync();
 
-            // ✅ Create tickets (بعد الحفظ عشان ياخد الـ BookingId)
+           
             await CreateTicketsAsync(bookingId);
 
-            // ✅ Send confirmation email (بعد الحفظ عشان ياخد البيانات كاملة)
+            
             await SendConfirmationEmailAsync(booking);
 
             // Add reward points
@@ -1278,7 +1278,7 @@ public class BookingController : Controller
             return RedirectToAction("MyBookings");
         }
 
-        // ✅ Check if the booking belongs to the current user
+        //  Check if the booking belongs to the current user
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         if (booking.UserId != userId)
         {
@@ -1286,7 +1286,7 @@ public class BookingController : Controller
             return RedirectToAction("MyBookings");
         }
 
-        // ✅ Check if booking is confirmed
+        // Check if booking is confirmed
         if (booking.Status != "Confirmed" && booking.Status != "Completed")
         {
             TempData["Error"] = "Ticket is only available for confirmed bookings.";
@@ -1346,7 +1346,7 @@ public class BookingController : Controller
     {
         var pointsToAdd = (int)Math.Floor(amount);
 
-        // ✅ البحث عن RewardAccount
+    
         var rewardAccount = await _context.RewardAccounts
             .FirstOrDefaultAsync(r => r.UserId == userId);
 
@@ -1358,16 +1358,16 @@ public class BookingController : Controller
                 PointsBalance = 0
             };
             _context.RewardAccounts.Add(rewardAccount);
-            await _context.SaveChangesAsync(); // ✅ لازم نحفظ عشان ياخد AccountId
+            await _context.SaveChangesAsync(); // 
         }
 
-        // ✅ إضافة النقاط
+      
         rewardAccount.PointsBalance += pointsToAdd;
 
-        // ✅ إضافة سجل النقاط
+       
         var transaction = new PointsTransaction
         {
-            AccountId = rewardAccount.AccountId, // ✅ AccountId موجود
+            AccountId = rewardAccount.AccountId, 
             Points = pointsToAdd,
             Type = "Earned",
             Date = DateTime.Now,
@@ -1383,7 +1383,7 @@ public class BookingController : Controller
     // ================================================================
     private async Task CreateTicketsAsync(int bookingId)
     {
-        // ✅ جلب المسافرين
+        
         var passengers = await _context.Passengers
             .Where(p => p.BookingId == bookingId)
             .ToListAsync();
@@ -1391,7 +1391,7 @@ public class BookingController : Controller
         if (!passengers.Any())
             return;
 
-        // ✅ جلب التذاكر الموجودة لنفس الحجز
+       
         var existingTickets = await _context.Tickets
             .Where(t => t.BookingId == bookingId)
             .ToListAsync();
@@ -1401,7 +1401,7 @@ public class BookingController : Controller
 
         foreach (var passenger in passengers)
         {
-            // ✅ التحقق من وجود تذكرة لهذا المسافر
+            
             var exists = existingTickets.Any(t => t.PassengerId == passenger.PassengerId);
 
             if (!exists)
@@ -1429,7 +1429,7 @@ public class BookingController : Controller
     // ================================================================
     private async Task SendConfirmationEmailAsync(Booking booking)
     {
-        // ✅ إعادة تحميل البيانات كاملة قبل استخدامها
+       
         var fullBooking = await _context.Bookings
             .Include(b => b.User)
             .Include(b => b.Flight)
