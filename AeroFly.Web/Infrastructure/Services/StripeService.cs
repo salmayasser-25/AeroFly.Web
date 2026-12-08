@@ -7,6 +7,7 @@ using AeroFly.Web.Infrastructure.Security;
 using Hangfire;
 using Microsoft.EntityFrameworkCore;
 using Stripe;
+using DomainPaymentMethod = AeroFly.Web.Domain.Enums.PaymentMethod;
 using DomainRefund = AeroFly.Web.Domain.Entities.Refund;
 
 namespace AeroFly.Web.Infrastructure.Services;
@@ -148,7 +149,7 @@ public sealed class StripeService : IStripePaymentService
                 BookingId = booking.BookingId,
                 Amount = booking.TotalPrice,
                 Currency = booking.Currency,
-                PayMethod = PaymentMethod.CreditCard,
+                PayMethod = DomainPaymentMethod.CreditCard,
                 PayStatus = PaymentStatus.Pending,
                 PayDateUtc = DateTime.UtcNow,
                 StripePaymentIntentId = intent.Id,
@@ -421,7 +422,7 @@ public sealed class StripeService : IStripePaymentService
             return;
 
         booking.Payment.PayStatus = PaymentStatus.Completed;
-        booking.Payment.PayMethod = PaymentMethod.CreditCard;
+        booking.Payment.PayMethod = DomainPaymentMethod.CreditCard;
         booking.Payment.PayDateUtc = DateTime.UtcNow;
         booking.Payment.TransactionRef = intent.Id;
         booking.Payment.StripePaymentIntentId = intent.Id;

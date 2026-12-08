@@ -34,7 +34,7 @@ public sealed partial class CreateSavedTravelerRequestValidator : AbstractValida
             .Must(n => string.IsNullOrWhiteSpace(n) ||
                        (n.Trim().Length is >= 2 and <= 60 &&
                         !CommonValidationRules.ContainsDangerousInput(n) &&
-                        PlaceRegex.IsMatch(n.Trim())))
+                        PlaceNameRegex.IsMatch(n.Trim())))
             .WithMessage("Nationality must be 2-60 alphabetic characters.");
     }
 
@@ -72,7 +72,7 @@ public sealed partial class UpdateSavedTravelerRequestValidator : AbstractValida
             .Must(n => string.IsNullOrWhiteSpace(n) ||
                        (n.Trim().Length is >= 2 and <= 60 &&
                         !CommonValidationRules.ContainsDangerousInput(n) &&
-                        PlaceRegex.IsMatch(n.Trim())))
+                        PlaceNameRegex.IsMatch(n.Trim())))
             .WithMessage("Nationality must be 2-60 alphabetic characters.");
     }
 

@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using AeroFly.Web.Domain.Common;
+using AeroFly.Web.Domain.Enums;
 
 namespace AeroFly.Web.Domain.Entities;
 

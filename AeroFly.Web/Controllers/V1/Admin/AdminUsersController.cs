@@ -123,7 +123,7 @@ public sealed class AdminUsersController : ControllerBase
         foreach (var rt in activeTokens)
         {
             rt.RevokedAtUtc = nowUtc;
-            rt.RevokeReason = "Account blocked by administrator";
+            rt.RevokedReason = "Account blocked by administrator";
         }
 
         await _db.SaveChangesAsync(ct);

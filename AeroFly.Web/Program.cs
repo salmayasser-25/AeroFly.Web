@@ -76,7 +76,7 @@ builder.Services.AddControllers(options =>
             context.HttpContext.Request.Method,
             context.HttpContext.Request.Path,
             errorFields,
-            context.TraceIdentifier);
+            context.HttpContext.TraceIdentifier);
 
         var problemDetails = new ValidationProblemDetails(context.ModelState)
         {
@@ -85,7 +85,7 @@ builder.Services.AddControllers(options =>
             Status = StatusCodes.Status422UnprocessableEntity,
             Instance = $"{context.HttpContext.Request.Method} {context.HttpContext.Request.Path}"
         };
-        problemDetails.Extensions["traceId"] = context.TraceIdentifier;
+        problemDetails.Extensions["traceId"] = context.HttpContext.TraceIdentifier;
 
         return new UnprocessableEntityObjectResult(problemDetails)
         {
