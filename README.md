@@ -179,3 +179,8 @@ docker compose up -d --build
 - `GET /health` (`AllowAnonymous`) — Liveness probe
 - `GET /health/ready` (`AdminOnly`) — Readiness probe checking SQL Server, Redis, and EF Core
 - `GET /admin/jobs` (`AdminOnly`) — Hangfire Background Jobs Dashboard
+
+### swagger
+<img width="1076" height="980" alt="image" src="https://github.com/user-attachments/assets/d9badc17-3e91-4114-9e4e-e6fb9f4b678f" />
+<img width="1138" height="978" alt="image" src="https://github.com/user-attachments/assets/4fc7a912-ce99-4116-96c5-7f82d444f534" />
+<img width="981" height="976" alt="image" src="https://github.com/user-attachments/assets/5846ffda-5c64-4d09-b065-b0e5345e2188" />
