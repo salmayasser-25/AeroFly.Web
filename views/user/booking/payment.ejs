@@ -1,0 +1,118 @@
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">💳 Complete Payment</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <strong>Booking ID:</strong> <%= pnr %>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Total Amount:</strong> <span class="fw-bold text-success">$<%= helpers.formatCurrency(amount) %></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <% if (pointsBalance >= 100 && !booking.discountApplied) { %>
+                        <div class="card mb-3 border-warning">
+                            <div class="card-body d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div>
+                                    <strong><i class="fas fa-star text-warning me-1"></i> Reward Points Available: <%= pointsBalance %></strong>
+                                    <div class="small text-muted">Redeem points for a discount (100 points = $10 off)</div>
+                                </div>
+                                <form action="/User/Reward/UsePoints" method="post" class="d-flex gap-2 align-items-center">
+                                    <input type="hidden" name="bookingId" value="<%= booking.bookingId %>" />
+                                    <select name="pointsToUse" class="form-select form-select-sm" style="width:auto;">
+                                        <% for (let pts = 100; pts <= pointsBalance && (pts / 100) * 10 <= amount; pts += 100) { %>
+                                            <option value="<%= pts %>"><%= pts %> pts (-$<%= (pts / 100) * 10 %>)</option>
+                                        <% } %>
+                                    </select>
+                                    <button type="submit" class="btn btn-warning btn-sm">Apply Discount</button>
+                                </form>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <% if (stripeEnabled) { %>
+                        <form id="payment-form">
+                            <input type="hidden" id="bookingId" value="<%= booking.bookingId %>" />
+                            <div id="card-element" class="mb-3" style="padding: 12px; border: 1px solid #ced4da; border-radius: 8px;"></div>
+                            <div id="card-errors" class="text-danger mb-3" role="alert"></div>
+                            <div class="d-flex justify-content-between mt-3">
+                                <a href="/User/Booking/MyBookings" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left me-1"></i> Back
+                                </a>
+                                <button type="submit" id="submit-payment" class="btn btn-success">
+                                    <i class="fas fa-check me-1"></i> Pay $<%= helpers.formatCurrency(amount) %>
+                                </button>
+                            </div>
+                        </form>
+                    <% } else { %>
+                        <form action="/User/Booking/Payment" method="post">
+                            <input type="hidden" name="BookingId" value="<%= booking.bookingId %>" />
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Payment Method</label>
+                                <select name="PaymentMethod" class="form-select">
+                                    <option value="CreditCard">Credit Card</option>
+                                    <option value="DebitCard">Debit Card</option>
+                                    <option value="PayPal">PayPal</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Card Details (Simulated)</label>
+                                <input type="text" class="form-control" value="4242 •••• •••• 4242" readonly />
+                            </div>
+                            <div class="d-flex justify-content-between mt-3">
+                                <a href="/User/Booking/MyBookings" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left me-1"></i> Back
+                                </a>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-check me-1"></i> Pay $<%= helpers.formatCurrency(amount) %>
+                                </button>
+                            </div>
+                        </form>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<% if (stripeEnabled) { %>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        const stripe = Stripe('<%= stripePublishableKey %>');
+        const clientSecret = '<%= stripeClientSecret %>';
+        const elements = stripe.elements({ clientSecret });
+        const cardElement = elements.create('card');
+        cardElement.mount('#card-element');
+
+        const form = document.getElementById('payment-form');
+        const submitButton = document.getElementById('submit-payment');
+        const cardErrors = document.getElementById('card-errors');
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            submitButton.disabled = true;
+
+            const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+                payment_method: {
+                    card: cardElement,
+                    billing_details: { name: 'Customer' }
+                }
+            });
+
+            if (error) {
+                cardErrors.textContent = error.message;
+                submitButton.disabled = false;
+            } else if (paymentIntent.status === 'succeeded') {
+                const bookingId = document.getElementById('bookingId').value;
+                window.location.href = `/User/Booking/PaymentSuccess?paymentIntentId=${paymentIntent.id}&bookingId=${bookingId}`;
+            }
+        });
+    </script>
+<% } %>

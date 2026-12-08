@@ -1,0 +1,5 @@
+{
+  "name": "AeroFly",
+  "description": "Flight reservation, booking, rewards, and airline administration platform.",
+  "requestFramePermissions": []
+}

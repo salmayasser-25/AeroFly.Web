@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> - AeroFly</title>
+    <meta name="description" content="Flight reservation, booking, rewards, and airline administration platform." />
+    <meta property="og:title" content="AeroFly" />
+    <meta property="og:description" content="Flight reservation, booking, rewards, and airline administration platform." />
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <%- typeof styles !== 'undefined' ? styles : '' %>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/User/Home/Index">✈️ AeroFly</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" href="/User/Home/Index">Home</a>
+                        </li>
+                        <% if (currentUser) { %>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/User/Booking/MyBookings">
+                                    <i class="fas fa-ticket-alt me-1"></i> My Bookings
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/User/Reward/Index">
+                                    <i class="fas fa-star me-1"></i> My Rewards
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/Identity/Account/Profile">Profile</a>
+                            </li>
+                            <% if (currentUser.role === 'Admin') { %>
+                                <li class="nav-item">
+                                    <a class="nav-link text-primary fw-semibold" href="/Admin/Dashboard/Index">
+                                        <i class="fas fa-shield-alt me-1"></i> Admin
+                                    </a>
+                                </li>
+                            <% } %>
+                            <li class="nav-item ms-auto">
+                                <form action="/Identity/Account/Logout" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-link nav-link text-dark" style="display:inline; padding:0;">
+                                        <i class="fas fa-sign-out-alt me-1"></i> Logout (<%= currentUser.fullName %>)
+                                    </button>
+                                </form>
+                            </li>
+                        <% } else { %>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/Identity/Account/Login">
+                                    <i class="fas fa-sign-in-alt me-1"></i> Login
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" href="/Identity/Account/Register">
+                                    <i class="fas fa-user-plus me-1"></i> Register
+                                </a>
+                            </li>
+                        <% } %>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            <%- include('../partials/flash') %>
+            <%- body %>
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - AeroFly - <a href="/User/Home/Index">Home</a>
+        </div>
+    </footer>
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/site.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <%- include('../partials/flash-scripts') %>
+    <%- typeof scripts !== 'undefined' ? scripts : '' %>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<style>
+    body { background: #0a0a1a; }
+    .auth-wrapper { min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 40px 16px; }
+    .auth-card { background: #111827; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 40px; width: 100%; max-width: 460px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); text-align: center; color: #fff; }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div style="font-size:48px; margin-bottom:12px;"><%= isSuccess ? '✅' : '❌' %></div>
+        <h2><%= isSuccess ? 'Email Confirmed' : 'Confirmation Failed' %></h2>
+        <p class="text-muted mt-2 mb-4"><%= message %></p>
+        <a href="/Identity/Account/Login" class="btn btn-primary rounded-pill px-4">Go to Sign In</a>
+    </div>
+</div>

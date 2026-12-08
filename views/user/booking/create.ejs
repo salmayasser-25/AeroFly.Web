@@ -1,0 +1,69 @@
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">✈️ Enter Passenger Details</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <div class="row">
+                            <div class="col-md-6"><strong>Flight:</strong> <%= model.flightNumber %></div>
+                            <div class="col-md-6"><strong>Seat Class:</strong> <%= model.seatClassName %></div>
+                            <div class="col-md-6"><strong>Route:</strong> <%= model.route %></div>
+                            <div class="col-md-6"><strong>Departure:</strong> <%= helpers.formatDdMmmYyyyHHmm(model.departureTime) %></div>
+                            <div class="col-md-6"><strong>Passengers:</strong> <%= model.passengerCount %></div>
+                            <div class="col-md-6"><strong>Total Price:</strong> <span class="fw-bold">$<%= helpers.formatCurrency(model.totalPrice) %></span></div>
+                        </div>
+                    </div>
+
+                    <% if (errors && errors.length > 0) { %>
+                        <div class="alert alert-danger">
+                            <% errors.forEach(function(err) { %><div><%= err %></div><% }) %>
+                        </div>
+                    <% } %>
+
+                    <form action="/User/Booking/Create" method="post">
+                        <input name="FlightId" type="hidden" value="<%= model.flightId %>" />
+                        <input name="ClassId" type="hidden" value="<%= model.classId %>" />
+                        <input name="PassengerCount" type="hidden" value="<%= model.passengerCount %>" />
+
+                        <% model.passengers.forEach(function(p, i) { %>
+                            <div class="card mb-3">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Passenger <%= i + 1 %></h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Full Name</label>
+                                            <input name="Passengers[<%= i %>][FullName]" value="<%= p.fullName || '' %>" class="form-control" placeholder="e.g. John Doe" required />
+                                        </div>
+                                        <div class="col-md-3 mb-3">
+                                            <label class="form-label">Passport Number</label>
+                                            <input name="Passengers[<%= i %>][PassportNumber]" value="<%= p.passportNumber || '' %>" class="form-control" placeholder="e.g. A1234567" required />
+                                        </div>
+                                        <div class="col-md-3 mb-3">
+                                            <label class="form-label">Age</label>
+                                            <input name="Passengers[<%= i %>][Age]" value="<%= p.age || '' %>" class="form-control" type="number" min="0" max="120" placeholder="e.g. 25" required />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }) %>
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <a href="/User/Home/Details/<%= model.flightId %>?passengers=<%= model.passengerCount %>"
+                               class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i> Back
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                Review &amp; Confirm <i class="fas fa-arrow-right ms-1"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

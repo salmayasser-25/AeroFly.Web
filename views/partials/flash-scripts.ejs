@@ -1,0 +1,8 @@
+<script>
+    if (typeof toastr !== 'undefined') {
+        <% if (flash.success) { %>toastr.success(<%- JSON.stringify(flash.success) %>);<% } %>
+        <% if (flash.error) { %>toastr.error(<%- JSON.stringify(flash.error) %>);<% } %>
+        <% if (flash.warning) { %>toastr.warning(<%- JSON.stringify(flash.warning) %>);<% } %>
+        <% if (flash.info) { %>toastr.info(<%- JSON.stringify(flash.info) %>);<% } %>
+    }
+</script>

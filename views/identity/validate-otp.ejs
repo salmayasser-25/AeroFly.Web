@@ -1,0 +1,61 @@
+<style>
+    body { background: #0a0a1a; }
+    .auth-wrapper { min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 40px 16px; }
+    .auth-card { background: #111827; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; padding: 40px; width: 100%; max-width: 460px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .auth-logo { font-size: 48px; text-align: center; margin-bottom: 8px; }
+    .auth-card h1 { color: #fff; font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 4px; }
+    .auth-card p.subtitle { color: #888; text-align: center; font-size: 14px; margin-bottom: 28px; }
+    .form-label { color: #ccc; font-size: 14px; font-weight: 500; }
+    .form-control { background: #1f2937; border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 10px; padding: 12px 16px; font-size: 28px; font-weight: 700; letter-spacing: 12px; text-align: center; font-family: monospace; }
+    .form-control:focus { background: #1f2937; border-color: #0d6efd; color: #fff; box-shadow: 0 0 0 3px rgba(13,110,253,0.15); }
+    .btn-auth { width: 100%; padding: 14px; border: none; border-radius: 50px; background: linear-gradient(135deg, #0d6efd, #0dcaf0); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    .btn-resend { width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; background: transparent; color: #888; font-size: 14px; cursor: pointer; margin-top: 10px; }
+    .auth-footer { text-align: center; margin-top: 20px; color: #888; font-size: 14px; }
+    .auth-footer a { color: #4da6ff; text-decoration: none; }
+    .otp-hint { background: rgba(13,110,253,0.1); border: 1px solid rgba(13,110,253,0.2); border-radius: 10px; padding: 12px 16px; color: #4da6ff; font-size: 13px; text-align: center; margin-bottom: 20px; }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-logo">🔐</div>
+        <h1>OTP Verification</h1>
+        <p class="subtitle">Enter the 6-digit code sent to your email</p>
+
+        <% if (flash.infoMessage) { %>
+            <div class="alert alert-info py-2 small"><%= flash.infoMessage %></div>
+        <% } %>
+
+        <div class="otp-hint">
+            📧 Check your inbox at <strong><%= email %></strong>
+        </div>
+
+        <form action="/Identity/Account/ValidateOtp" method="post">
+            <input name="Email" type="hidden" value="<%= email %>" />
+
+            <div class="mb-4">
+                <label for="otpInput" class="form-label">Verification Code</label>
+                <input id="otpInput" name="OtpCode" class="form-control" placeholder="------" maxlength="6" inputmode="numeric" autocomplete="one-time-code" required />
+                <% if (fieldErrors.OtpCode) { %>
+                    <span class="text-danger small"><%= fieldErrors.OtpCode %></span>
+                <% } %>
+            </div>
+
+            <button type="submit" class="btn-auth">Verify Now ✅</button>
+        </form>
+
+        <form action="/Identity/Account/ResendOtp" method="post">
+            <input name="email" type="hidden" value="<%= email %>" />
+            <button type="submit" class="btn-resend">🔄 Resend Code</button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="/Identity/Account/Login">← Back to Login</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('otpInput')?.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 6);
+    });
+</script>
